@@ -10,9 +10,9 @@ Technologies: HTML5, CSS3, vanilla JavaScript, Node.js, Express, PostgreSQL. No 
 | Member | Website | Server and database |
 |---|---|---|
 | **1. Alikhan Orazkanov** | Home page, burger menu, modal window | Admin page: submissions, add, delete |
-| **2. Alikhan** | Schedule page, dark theme, scroll-to-top, days left | `server.js`, `db.js`, both tables, seed data |
-| **3. Yernar** | Requests page, form validation, character counter | `POST` and `GET /api/requests`, sending the form |
-| **4. Beksultan** | Library page, search and filter, favorites, FAQ | `GET`, `POST` and `DELETE /api/resources`, cards from the server |
+| **2. Alikhan Madiev** | Schedule page, dark theme, scroll-to-top, days left | `server.js`, `db.js`, both tables, seed data |
+| **3. Yernar Satybaldiev** | Requests page, form validation, character counter | `POST` and `GET /api/requests`, sending the form |
+| **4. Bexultan Yessenkabyl** | Library page, search and filter, favorites, FAQ | `GET`, `POST` and `DELETE /api/resources`, cards from the server |
 
 Every block of code is marked with a comment, for example `// MEMBER 3: FEATURE — FORM VALIDATION`.
 
