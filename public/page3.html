@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requests — Qadam</title>
+  <meta name="description" content="Send a request to the dean's office online.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/page3.js" defer></script>
+</head>
+<body>
+  <!-- SHARED HEADER — identical on all pages, only aria-current changes (maintained by Member 1) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Qadam — home page">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>Qadam</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page2.html">Schedule</a></li>
+          <li><a href="page3.html" aria-current="page">Requests</a></li>
+          <li><a href="page4.html">Library</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- MEMBER 4: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+        <a class="icon-btn fav-link" href="page4.html#library" aria-label="Saved library resources">
+          <span aria-hidden="true">♥</span>
+          <span class="fav-count">0</span>
+        </a>
+        <!-- END MEMBER 4: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+
+        <!-- MEMBER 2: HTML SECTION — THEME BUTTON -->
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+        <!-- END MEMBER 2: HTML SECTION — THEME BUTTON -->
+
+        <!-- MEMBER 1: HTML SECTION — BURGER BUTTON -->
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <!-- END MEMBER 1: HTML SECTION — BURGER BUTTON -->
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- MEMBER 3: HTML SECTION -->
+    <!-- Section 1: request form + info cards -->
+    <section class="section request" aria-labelledby="request-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Dean's office online</p>
+          <h1 id="request-title">Send a request to the dean's office</h1>
+          <p>Ask for a certificate, a retake, an academic leave or a meeting — without standing in a queue.</p>
+        </div>
+
+        <div class="request-layout">
+          <form class="request-form" id="request-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="full-name">Full name *</label>
+                <input type="text" id="full-name" name="fullName" maxlength="100" autocomplete="name" placeholder="Aruzhan Serikova">
+                <p class="error-message" id="full-name-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="student-id">Student ID *</label>
+                <input type="text" id="student-id" name="studentId" inputmode="numeric" placeholder="9 digits, e.g. 230104567">
+                <p class="error-message" id="student-id-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="name@mail.kz">
+                <p class="error-message" id="email-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="request-type">Request type *</label>
+                <select id="request-type" name="requestType">
+                  <option value="">Choose…</option>
+                  <option value="certificate">Certificate of study</option>
+                  <option value="transcript">Transcript of grades</option>
+                  <option value="retake">Exam retake</option>
+                  <option value="leave">Academic leave</option>
+                  <option value="meeting">Meeting with the dean</option>
+                </select>
+                <p class="error-message" id="request-type-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field field-full">
+                <label for="preferred-date">Preferred date of visit *</label>
+                <input type="date" id="preferred-date" name="preferredDate">
+                <p class="error-message" id="preferred-date-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field field-full">
+                <label for="message">Your message *</label>
+                <textarea id="message" name="message" maxlength="300" placeholder="Describe your request in a few sentences"></textarea>
+                <div class="field-hint">
+                  <p class="error-message" id="message-error" aria-live="polite"></p>
+                  <p class="char-counter" id="char-counter" aria-live="polite">0 / 300</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Send request</button>
+            </div>
+
+            <p class="success-message hidden" id="form-success" role="status"></p>
+            <p class="fail-message hidden" id="form-fail" role="alert"></p>
+          </form>
+
+          <aside class="request-aside" aria-label="Dean's office information">
+            <article class="info-card">
+              <h2 class="h3-like">Working hours</h2>
+              <ul>
+                <li>Monday – Friday: 09:00 – 18:00</li>
+                <li>Lunch break: 13:00 – 14:00</li>
+                <li>Saturday, Sunday: closed</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <h2 class="h3-like">Good to know</h2>
+              <p>Certificates are ready in 1 working day. Retake and leave requests are reviewed in 3 working days.</p>
+              <p>You will get the answer by email.</p>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: how a request is processed (numbered steps with a line) -->
+    <section class="section process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Process</p>
+          <h2 id="process-title">What happens after you press "Send"</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <h3>Request received</h3>
+            <p>The system checks your student ID and saves the request.</p>
+          </li>
+          <li class="step">
+            <h3>Review</h3>
+            <p>An advisor of the dean's office reads it within 1 working day.</p>
+          </li>
+          <li class="step">
+            <h3>Decision</h3>
+            <p>The dean approves or asks you for more documents.</p>
+          </li>
+          <li class="step">
+            <h3>Answer by email</h3>
+            <p>You get the result and the time to pick up papers.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!-- END MEMBER 3: HTML SECTION -->
+  </main>
+
+  <!-- SHARED FOOTER — identical on all pages (maintained by Member 2) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a class="logo" href="index.html">
+          <img src="images/logo.svg" alt="" width="36" height="36">
+          <span>Qadam</span>
+        </a>
+        <p>A student portal for schedules, requests and the e-library. Team project for CSS 2001.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Contacts</h2>
+        <address>
+          <p>Almaty, Kazakhstan · Main building, room 101</p>
+          <p><a href="tel:+77270000000">+7 (727) 000-00-00</a></p>
+          <p><a href="mailto:support@qadam.edu.kz">support@qadam.edu.kz</a></p>
+        </address>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page2.html">Schedule</a></li>
+          <li><a href="page3.html">Requests</a></li>
+          <li><a href="page4.html">Library</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Qadam Student Portal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
