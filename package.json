@@ -1,0 +1,16 @@
+{
+  "name": "qadam-portal",
+  "version": "1.0.0",
+  "description": "Qadam student portal: final project for CSS 2001",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db": "node database/setup.js"
+  },
+  "private": true,
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

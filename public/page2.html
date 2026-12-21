@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule — Qadam</title>
+  <meta name="description" content="Weekly class schedule and upcoming deadlines.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/page2.js" defer></script>
+</head>
+<body>
+  <!-- SHARED HEADER — identical on all pages, only aria-current changes (maintained by Member 1) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Qadam — home page">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>Qadam</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page2.html" aria-current="page">Schedule</a></li>
+          <li><a href="page3.html">Requests</a></li>
+          <li><a href="page4.html">Library</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- MEMBER 4: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+        <a class="icon-btn fav-link" href="page4.html#library" aria-label="Saved library resources">
+          <span aria-hidden="true">♥</span>
+          <span class="fav-count">0</span>
+        </a>
+        <!-- END MEMBER 4: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+
+        <!-- MEMBER 2: HTML SECTION — THEME BUTTON -->
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+        <!-- END MEMBER 2: HTML SECTION — THEME BUTTON -->
+
+        <!-- MEMBER 1: HTML SECTION — BURGER BUTTON -->
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <!-- END MEMBER 1: HTML SECTION — BURGER BUTTON -->
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- MEMBER 2: HTML SECTION -->
+    <!-- Section 1: weekly schedule (5 day columns) -->
+    <section class="section schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <div class="schedule-head">
+          <div>
+            <p class="eyebrow">Week 15 · 7–11 December</p>
+            <h1 id="schedule-title">Weekly schedule</h1>
+            <p>Group IT-2301 · Fall semester 2026</p>
+          </div>
+          <ul class="legend" aria-label="Class types">
+            <li><span class="legend-dot legend-lecture"></span>Lecture</li>
+            <li><span class="legend-dot legend-practice"></span>Practice</li>
+            <li><span class="legend-dot legend-lab"></span>Laboratory</li>
+          </ul>
+        </div>
+
+        <div class="week-board">
+          <article class="day-column">
+            <h2>Monday <span>7 Dec</span></h2>
+            <ul class="lesson-list">
+              <li class="lesson lesson-lecture"><time datetime="09:00">09:00–09:50</time><strong>Web Technologies</strong><span>Room 304 · A. Nurlanova</span></li>
+              <li class="lesson lesson-lab"><time datetime="11:00">11:00–12:50</time><strong>Databases</strong><span>Lab 2 · D. Seitkali</span></li>
+              <li class="lesson lesson-practice"><time datetime="14:00">14:00–14:50</time><strong>Academic English</strong><span>Room 115 · J. Carter</span></li>
+            </ul>
+          </article>
+
+          <article class="day-column">
+            <h2>Tuesday <span>8 Dec</span></h2>
+            <ul class="lesson-list">
+              <li class="lesson lesson-lecture"><time datetime="10:00">10:00–10:50</time><strong>Probability and Statistics</strong><span>Room 210 · B. Zhakupov</span></li>
+              <li class="lesson lesson-practice"><time datetime="12:00">12:00–12:50</time><strong>Probability and Statistics</strong><span>Room 212 · B. Zhakupov</span></li>
+            </ul>
+          </article>
+
+          <article class="day-column">
+            <h2>Wednesday <span>9 Dec</span></h2>
+            <ul class="lesson-list">
+              <li class="lesson lesson-practice"><time datetime="09:00">09:00–10:50</time><strong>Web Technologies</strong><span>Lab 5 · A. Nurlanova</span></li>
+              <li class="lesson lesson-lecture"><time datetime="13:00">13:00–13:50</time><strong>Digital Marketing</strong><span>Room 401 · L. Tulegenova</span></li>
+              <li class="lesson lesson-practice"><time datetime="15:00">15:00–15:50</time><strong>Kazakh Language</strong><span>Room 118 · A. Sultanbekova</span></li>
+            </ul>
+          </article>
+
+          <article class="day-column">
+            <h2>Thursday <span>10 Dec</span></h2>
+            <ul class="lesson-list">
+              <li class="lesson lesson-lecture"><time datetime="09:00">09:00–09:50</time><strong>Databases</strong><span>Room 304 · D. Seitkali</span></li>
+              <li class="lesson lesson-lab"><time datetime="11:00">11:00–12:50</time><strong>Mobile App Development</strong><span>Lab 3 · R. Omarov</span></li>
+            </ul>
+          </article>
+
+          <article class="day-column">
+            <h2>Friday <span>11 Dec</span></h2>
+            <ul class="lesson-list">
+              <li class="lesson lesson-practice"><time datetime="10:00">10:00–10:50</time><strong>Digital Marketing</strong><span>Room 402 · L. Tulegenova</span></li>
+              <li class="day-free">No classes after 11:00 — time for self-study</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: deadlines timeline (items left and right of a line) -->
+    <section class="section deadlines" aria-labelledby="deadlines-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Deadlines</p>
+          <h2 id="deadlines-title">What you need to hand in soon</h2>
+          <p>Deadlines from all your courses in one timeline, from the nearest to the latest.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <time datetime="2026-12-14">Mon, 14 December · 08:00</time>
+              <h3>Exam session starts</h3>
+              <p>Check the time and room of every exam and bring your student ID card.</p>
+              <span class="status" data-deadline="2026-12-14"></span>
+            </article>
+          </li>
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <time datetime="2026-12-22">Tue, 22 December · 08:00</time>
+              <h3>Final project defense</h3>
+              <p>Web Technologies — a 5-minute pitch and 10 minutes of questions, room 524.</p>
+              <span class="status" data-deadline="2026-12-22"></span>
+            </article>
+          </li>
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <time datetime="2026-12-28">Mon, 28 December · 18:00</time>
+              <h3>Return library books</h3>
+              <p>Give printed books back before the winter break. E-books stay open 24/7.</p>
+              <span class="status" data-deadline="2026-12-28"></span>
+            </article>
+          </li>
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <time datetime="2027-01-15">Fri, 15 January · 18:00</time>
+              <h3>Exam retake requests</h3>
+              <p>Last day to send a retake request to the dean's office on the Requests page.</p>
+              <span class="status" data-deadline="2027-01-15"></span>
+            </article>
+          </li>
+          <li class="timeline-item">
+            <article class="timeline-card">
+              <time datetime="2027-01-25">Mon, 25 January · 23:59</time>
+              <h3>Course registration closes</h3>
+              <p>Confirm your spring disciplines with your advisor before this day.</p>
+              <span class="status" data-deadline="2027-01-25"></span>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!-- END MEMBER 2: HTML SECTION -->
+  </main>
+
+  <!-- SHARED FOOTER — identical on all pages (maintained by Member 2) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a class="logo" href="index.html">
+          <img src="images/logo.svg" alt="" width="36" height="36">
+          <span>Qadam</span>
+        </a>
+        <p>A student portal for schedules, requests and the e-library. Team project for CSS 2001.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Contacts</h2>
+        <address>
+          <p>Almaty, Kazakhstan · Main building, room 101</p>
+          <p><a href="tel:+77270000000">+7 (727) 000-00-00</a></p>
+          <p><a href="mailto:support@qadam.edu.kz">support@qadam.edu.kz</a></p>
+        </address>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page2.html">Schedule</a></li>
+          <li><a href="page3.html">Requests</a></li>
+          <li><a href="page4.html">Library</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Qadam Student Portal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
