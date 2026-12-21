@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library &amp; Help — Qadam</title>
+  <meta name="description" content="E-library resources with favorites and a FAQ.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/page4.js" defer></script>
+</head>
+<body>
+  <!-- SHARED HEADER — identical on all pages, only aria-current changes (maintained by Member 1) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Qadam — home page">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>Qadam</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page2.html">Schedule</a></li>
+          <li><a href="page3.html">Requests</a></li>
+          <li><a href="page4.html" aria-current="page">Library</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- MEMBER 4: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+        <a class="icon-btn fav-link" href="page4.html#library" aria-label="Saved library resources">
+          <span aria-hidden="true">♥</span>
+          <span class="fav-count">0</span>
+        </a>
+        <!-- END MEMBER 4: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+
+        <!-- MEMBER 2: HTML SECTION — THEME BUTTON -->
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+        <!-- END MEMBER 2: HTML SECTION — THEME BUTTON -->
+
+        <!-- MEMBER 1: HTML SECTION — BURGER BUTTON -->
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <!-- END MEMBER 1: HTML SECTION — BURGER BUTTON -->
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- MEMBER 4: HTML SECTION -->
+    <!-- Section 1: e-library — rows are created by page4.js from GET /api/resources -->
+    <section class="section library" id="library" aria-labelledby="library-title">
+      <div class="container">
+        <div class="library-head">
+          <div>
+            <p class="eyebrow">E-library</p>
+            <h1 id="library-title">Library and learning resources</h1>
+            <p>Save the materials you need — they stay saved after you close the browser.</p>
+          </div>
+          <p class="saved-box">Saved: <strong id="saved-count">0</strong></p>
+        </div>
+
+        <div class="library-toolbar">
+          <div class="search-field">
+            <label for="resource-search" class="visually-hidden">Search resources</label>
+            <input type="search" id="resource-search" placeholder="Search: title, author or description" autocomplete="off">
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter by type">
+            <button class="filter-btn active" type="button" data-type="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-type="E-book" aria-pressed="false">E-books</button>
+            <button class="filter-btn" type="button" data-type="Video course" aria-pressed="false">Video</button>
+            <button class="filter-btn" type="button" data-type="Guide" aria-pressed="false">Guides</button>
+            <button class="filter-btn" type="button" data-type="Database" aria-pressed="false">Databases</button>
+            <button class="filter-btn" type="button" data-type="Podcast" aria-pressed="false">Podcasts</button>
+            <button class="filter-btn" type="button" data-type="Template" aria-pressed="false">Templates</button>
+          </div>
+        </div>
+
+        <p class="load-status" id="load-status" role="status">Loading…</p>
+
+        <ul class="resource-list" id="resource-list"></ul>
+      </div>
+    </section>
+
+    <!-- Section 2: FAQ accordion (one centered column + help strip) -->
+    <section class="section faq" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow">Help center</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+          <p>Answers to the questions students ask most often.</p>
+        </div>
+
+        <ul class="faq-list">
+          <li class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" aria-expanded="false">
+                How do I get my login and password for Qadam?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer">
+              <p>First-year students get their login in the welcome email from the registrar's office. If you lost it, send a request on the Requests page and choose "Meeting with the dean".</p>
+            </div>
+          </li>
+          <li class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" aria-expanded="false">
+                What happens if I miss the course registration?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer">
+              <p>Registration for the spring semester lasts from 10 December to 25 January. After 25 January you can still add a course during the first week of the semester if there are free places. After that, only your advisor can add a course for you.</p>
+            </div>
+          </li>
+          <li class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" aria-expanded="false">
+                How is my GPA calculated?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer">
+              <p>Every final grade is turned into points from 0 to 4. The points are multiplied by the course credits, added together and divided by the total number of credits.</p>
+            </div>
+          </li>
+          <li class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" aria-expanded="false">
+                Can I take e-books home?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer">
+              <p>Yes. E-books and databases open from any place with your Qadam login. Printed books are given for 14 days.</p>
+            </div>
+          </li>
+          <li class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" aria-expanded="false">
+                Where can I see my exam room?
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer">
+              <p>Exam rooms appear on the Schedule page one week before the exam session starts.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="help-strip">
+          <p>Didn't find the answer? The dean's office will help you.</p>
+          <a href="page3.html" class="btn btn-primary">Send a request</a>
+        </div>
+      </div>
+    </section>
+    <!-- END MEMBER 4: HTML SECTION -->
+  </main>
+
+  <!-- SHARED FOOTER — identical on all pages (maintained by Member 2) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a class="logo" href="index.html">
+          <img src="images/logo.svg" alt="" width="36" height="36">
+          <span>Qadam</span>
+        </a>
+        <p>A student portal for schedules, requests and the e-library. Team project for CSS 2001.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Contacts</h2>
+        <address>
+          <p>Almaty, Kazakhstan · Main building, room 101</p>
+          <p><a href="tel:+77270000000">+7 (727) 000-00-00</a></p>
+          <p><a href="mailto:support@qadam.edu.kz">support@qadam.edu.kz</a></p>
+        </address>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page2.html">Schedule</a></li>
+          <li><a href="page3.html">Requests</a></li>
+          <li><a href="page4.html">Library</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Qadam Student Portal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
