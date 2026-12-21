@@ -1456,6 +1456,11 @@ body.dark {
     height: calc(100% - 56px + var(--space-m));
   }
 }
+
+body.dark select option {
+  background-color: #ffffff;
+  color: #15213d;
+}
 /* END MEMBER 3: CSS SECTION — REQUEST FORM PAGE */
 
 
