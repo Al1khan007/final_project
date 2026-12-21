@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Qadam</title>
+  <meta name="description" content="Admin page of the Qadam student portal.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <!-- SHARED HEADER — identical on all pages, only aria-current changes (maintained by Member 1) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Qadam — home page">
+        <img src="images/logo.svg" alt="" width="36" height="36">
+        <span>Qadam</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page2.html">Schedule</a></li>
+          <li><a href="page3.html">Requests</a></li>
+          <li><a href="page4.html">Library</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- MEMBER 4: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+        <a class="icon-btn fav-link" href="page4.html#library" aria-label="Saved library resources">
+          <span aria-hidden="true">♥</span>
+          <span class="fav-count">0</span>
+        </a>
+        <!-- END MEMBER 4: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+
+        <!-- MEMBER 2: HTML SECTION — THEME BUTTON -->
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+        <!-- END MEMBER 2: HTML SECTION — THEME BUTTON -->
+
+        <!-- MEMBER 1: HTML SECTION — BURGER BUTTON -->
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <!-- END MEMBER 1: HTML SECTION — BURGER BUTTON -->
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- MEMBER 1: HTML SECTION — ADMIN PAGE (not in the public menu) -->
+    <!-- Blocks 1 and 2: add a resource + list with Delete buttons -->
+    <section class="section" aria-labelledby="admin-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">For the staff</p>
+          <h1 id="admin-title">Admin page</h1>
+          <p>Add and delete library resources and read the requests of students.</p>
+        </div>
+
+        <div class="admin-layout">
+          <section class="admin-box" aria-labelledby="add-title">
+            <h2 id="add-title">Add a resource</h2>
+            <form class="admin-form" id="add-form" novalidate>
+              <div class="field">
+                <label for="new-title">Title *</label>
+                <input type="text" id="new-title" name="title" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="new-type">Type *</label>
+                <select id="new-type" name="type">
+                  <option value="">Choose…</option>
+                  <option value="E-book">E-book</option>
+                  <option value="Video course">Video course</option>
+                  <option value="Guide">Guide</option>
+                  <option value="Database">Database</option>
+                  <option value="Podcast">Podcast</option>
+                  <option value="Template">Template</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="new-author">Author *</label>
+                <input type="text" id="new-author" name="author" maxlength="100">
+              </div>
+              <div class="field">
+                <label for="new-description">Description *</label>
+                <textarea id="new-description" name="description" maxlength="300"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Add resource</button>
+              <p class="hidden" id="add-message" role="status"></p>
+            </form>
+          </section>
+
+          <section class="admin-box" aria-labelledby="list-title">
+            <h2 id="list-title">Library resources</h2>
+            <p class="load-status" id="admin-status" role="status">Loading…</p>
+            <ul class="admin-list" id="admin-list"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Block 3: what students sent with the form -->
+    <section class="section process" aria-labelledby="submissions-title">
+      <div class="container">
+        <h2 id="submissions-title">Requests from students</h2>
+        <p class="load-status" id="submission-status" role="status">Loading…</p>
+        <div class="submission-grid" id="submission-list"></div>
+      </div>
+    </section>
+    <!-- END MEMBER 1: HTML SECTION — ADMIN PAGE -->
+  </main>
+
+  <!-- SHARED FOOTER — identical on all pages (maintained by Member 2) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a class="logo" href="index.html">
+          <img src="images/logo.svg" alt="" width="36" height="36">
+          <span>Qadam</span>
+        </a>
+        <p>A student portal for schedules, requests and the e-library. Team project for CSS 2001.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Contacts</h2>
+        <address>
+          <p>Almaty, Kazakhstan · Main building, room 101</p>
+          <p><a href="tel:+77270000000">+7 (727) 000-00-00</a></p>
+          <p><a href="mailto:support@qadam.edu.kz">support@qadam.edu.kz</a></p>
+        </address>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="page2.html">Schedule</a></li>
+          <li><a href="page3.html">Requests</a></li>
+          <li><a href="page4.html">Library</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Follow us</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Qadam Student Portal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

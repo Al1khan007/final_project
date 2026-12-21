@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Qadam — Student Portal</title>
-  <meta name="description" content="Qadam student portal: schedule, courses, requests and library in one place.">
+  <meta name="description" content="Qadam student portal: schedule, requests and library in one place.">
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
   <script src="js/page1.js" defer></script>
 </head>
 <body>
-
+  <!-- SHARED HEADER — identical on all pages, only aria-current changes (maintained by Member 1) -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html" aria-label="Qadam — home page">
@@ -26,42 +26,46 @@
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="page2.html">Schedule</a></li>
-          <li><a href="page3.html">Courses</a></li>
-          <li><a href="page4.html">Requests</a></li>
-          <li><a href="page5.html">Library</a></li>
+          <li><a href="page3.html">Requests</a></li>
+          <li><a href="page4.html">Library</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-
-        <a class="icon-btn fav-link" href="page5.html#library" aria-label="Saved library resources">
+        <!-- MEMBER 4: HTML SECTION — FAVORITES COUNTER IN HEADER -->
+        <a class="icon-btn fav-link" href="page4.html#library" aria-label="Saved library resources">
           <span aria-hidden="true">♥</span>
           <span class="fav-count">0</span>
         </a>
+        <!-- END MEMBER 4: HTML SECTION — FAVORITES COUNTER IN HEADER -->
 
+        <!-- MEMBER 2: HTML SECTION — THEME BUTTON -->
         <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+        <!-- END MEMBER 2: HTML SECTION — THEME BUTTON -->
 
+        <!-- MEMBER 1: HTML SECTION — BURGER BUTTON -->
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
           <span></span>
           <span></span>
           <span></span>
         </button>
-
+        <!-- END MEMBER 1: HTML SECTION — BURGER BUTTON -->
       </div>
     </div>
   </header>
 
   <main id="main">
-
+    <!-- MEMBER 1: HTML SECTION -->
+    <!-- Section 1: hero (the only hero on the website) -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="eyebrow">Spring semester 2027 · Registration opens 10 December</p>
+          <p class="eyebrow">Spring semester 2027 · Registration is open until 25 January</p>
           <h1 id="hero-title">Your whole study life in one clear portal</h1>
-          <p class="hero-lead">Qadam brings your timetable, courses, deadlines, library and requests to the dean's office together — on a laptop and on a phone.</p>
+          <p class="hero-lead">Qadam brings your timetable, deadlines, library and requests to the dean's office together — on a laptop and on a phone.</p>
           <div class="hero-actions">
-            <a href="page3.html" class="btn btn-primary">Browse courses</a>
-            <a href="page2.html" class="btn btn-outline">Open my schedule</a>
+            <a href="page2.html" class="btn btn-primary">Open my schedule</a>
+            <a href="page4.html" class="btn btn-outline">Browse the library</a>
           </div>
         </div>
 
@@ -93,6 +97,7 @@
       </div>
     </section>
 
+    <!-- Section 2: portal in numbers (4 tiles in a row) -->
     <section class="section stats" aria-labelledby="stats-title">
       <div class="container">
         <div class="section-head">
@@ -102,13 +107,14 @@
         </div>
         <ul class="stats-grid">
           <li class="stat-tile"><strong>12 400+</strong><span>active students</span></li>
-          <li class="stat-tile"><strong>640</strong><span>courses in the catalog</span></li>
+          <li class="stat-tile"><strong>1 day</strong><span>to get a certificate of study</span></li>
           <li class="stat-tile"><strong>98%</strong><span>requests answered in 3 days</span></li>
           <li class="stat-tile"><strong>24/7</strong><span>access to the e-library</span></li>
         </ul>
       </div>
     </section>
 
+    <!-- Section 3: news — one big card + two small cards, open the modal -->
     <section class="section news" aria-labelledby="news-title">
       <div class="container">
         <div class="section-head">
@@ -118,11 +124,11 @@
         </div>
 
         <div class="news-layout">
-          <article class="news-card news-featured" data-details="Course registration for the spring semester starts on 10 December and lasts until 25 January. Open the Courses page, choose your disciplines and electives and confirm them with your advisor. Your spring schedule is built from the courses you choose, so do not wait until the last day: popular courses fill up fast. If a course is full, add yourself to the waiting list — free places are given in the order of requests.">
+          <article class="news-card news-featured" data-details="Course registration for the spring semester starts on 10 December and lasts until 25 January. Meet your advisor, choose your disciplines and electives and confirm the list. Your spring schedule is built from the courses you choose, so do not wait until the last day: popular courses fill up fast. If a course is full, add yourself to the waiting list — free places are given in the order of requests.">
             <span class="news-tag">Registration</span>
             <time datetime="2026-12-05">5 December 2026</time>
             <h3>Course registration for the spring semester: 10 December – 25 January</h3>
-            <p>Choose your disciplines in the catalog — your spring schedule will be built from them.</p>
+            <p>Choose your disciplines with your advisor — your spring schedule will be built from them.</p>
             <button class="btn btn-primary news-open" type="button">Read more</button>
           </article>
 
@@ -145,17 +151,19 @@
       </div>
     </section>
 
+    <!-- Modal window (hidden until a "Read more" button is pressed) -->
     <div class="modal" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-box">
         <button class="modal-close" type="button" aria-label="Close window">×</button>
-        <time class="modal-date" id="modal-date"></time>
+        <p class="modal-date" id="modal-date"></p>
         <h2 id="modal-title">Announcement</h2>
         <p id="modal-text"></p>
       </div>
     </div>
-
+    <!-- END MEMBER 1: HTML SECTION -->
   </main>
 
+  <!-- SHARED FOOTER — identical on all pages (maintained by Member 2) -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-col">
@@ -163,7 +171,7 @@
           <img src="images/logo.svg" alt="" width="36" height="36">
           <span>Qadam</span>
         </a>
-        <p>A student portal for schedules, courses, requests and the e-library. Team project for CSS 2001.</p>
+        <p>A student portal for schedules, requests and the e-library. Team project for CSS 2001.</p>
       </div>
 
       <div class="footer-col">
@@ -180,9 +188,8 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="page2.html">Schedule</a></li>
-          <li><a href="page3.html">Courses</a></li>
-          <li><a href="page4.html">Requests</a></li>
-          <li><a href="page5.html">Library</a></li>
+          <li><a href="page3.html">Requests</a></li>
+          <li><a href="page4.html">Library</a></li>
         </ul>
       </nav>
 

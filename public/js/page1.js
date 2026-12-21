@@ -1,4 +1,12 @@
-// Modal window: shows the full announcement; closes with the x button, an outside click and Esc
+// ==========================================================
+// page1.js — features of index.html (Home)
+// ==========================================================
+
+
+// MEMBER 1: FEATURE — MODAL WINDOW
+// A "Read more" button on a news card opens a window with the
+// full announcement. The window closes with the × button,
+// with a click on the dark background and with the Escape key.
 const newsModal = document.querySelector("#news-modal");
 const modalTitle = document.querySelector("#modal-title");
 const modalDate = document.querySelector("#modal-date");
@@ -29,14 +37,17 @@ openModalButtons.forEach((button) => {
 
 modalCloseButton.addEventListener("click", closeModal);
 
+// click outside the white box (on the dark background)
 newsModal.addEventListener("click", (event) => {
   if (event.target === newsModal) {
     closeModal();
   }
 });
 
+// Escape key
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && newsModal.classList.contains("open")) {
     closeModal();
   }
 });
+// END MEMBER 1: FEATURE — MODAL WINDOW

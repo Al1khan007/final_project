@@ -1,4 +1,11 @@
-// Burger menu (R1): opens and closes the navigation on phones; a link click closes it
+// ==========================================================
+// common.js — shared features, loaded on ALL pages
+// ==========================================================
+
+
+// MEMBER 1: FEATURE — BURGER MENU
+// Opens and closes the navigation menu on phones.
+// A click on any link inside the opened menu closes it.
 const burgerButton = document.querySelector(".burger");
 const mainNav = document.querySelector(".main-nav");
 
@@ -24,8 +31,13 @@ if (burgerButton && mainNav) {
     link.addEventListener("click", closeMenu);
   });
 }
+// END MEMBER 1: FEATURE — BURGER MENU
 
-// Dark / light theme (R2): toggles the "dark" class on <body> and saves the choice in localStorage
+
+// MEMBER 2: FEATURE — DARK / LIGHT THEME
+// Switches the whole website between a light and a dark theme
+// by toggling the class "dark" on <body>. The choice is saved
+// in localStorage, so it stays after reload and on every page.
 const themeButton = document.querySelector(".theme-toggle");
 const THEME_KEY = "qadam-theme";
 
@@ -51,8 +63,12 @@ applyTheme(savedTheme === "dark" ? "dark" : "light");
 if (themeButton) {
   themeButton.addEventListener("click", toggleTheme);
 }
+// END MEMBER 2: FEATURE — DARK / LIGHT THEME
 
-// Scroll-to-top: a button appears after 400px of scrolling and smoothly scrolls back up
+
+// MEMBER 2: FEATURE — SCROLL-TO-TOP
+// Creates a round "↑" button. It appears after the visitor
+// scrolls down 400px and smoothly scrolls the page back up.
 const scrollTopButton = document.createElement("button");
 scrollTopButton.type = "button";
 scrollTopButton.className = "scroll-top";
@@ -72,8 +88,12 @@ function scrollToTop() {
 window.addEventListener("scroll", updateScrollTopButton);
 scrollTopButton.addEventListener("click", scrollToTop);
 updateScrollTopButton();
+// END MEMBER 2: FEATURE — SCROLL-TO-TOP
 
-// Favorites counter: shows how many resources are saved, in the header of every page
+
+// MEMBER 4: FEATURE — FAVORITES COUNTER IN HEADER
+// Reads the saved favorites from localStorage and shows
+// how many there are in the ♥ badge in the header of every page.
 const FAVORITES_KEY = "qadam-favorites";
 
 function getFavorites() {
@@ -98,3 +118,4 @@ function updateFavoritesBadge() {
 }
 
 updateFavoritesBadge();
+// END MEMBER 4: FEATURE — FAVORITES COUNTER IN HEADER
